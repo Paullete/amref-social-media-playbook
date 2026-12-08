@@ -18,7 +18,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 a{color:inherit}
 .topbar{height:76px;padding:0 clamp(20px,6vw,88px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--heading);font-weight:700;letter-spacing:.02em}
-.brand-mark{width:35px;height:35px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:20px;font-weight:700}
+.brand-logo{display:block;width:auto;height:48px;max-width:190px;object-fit:contain}
 .brand small{display:block;color:var(--red);font:700 9px var(--body);letter-spacing:.16em}
 .nav{display:flex;gap:26px}
 .nav a{text-decoration:none;font-size:12px;font-weight:700}
@@ -33,7 +33,7 @@ a{color:inherit}
 .hero .sub{font-size:14px;color:var(--muted);max-width:540px}
 .cta{display:inline-block;margin-top:18px;background:var(--red);color:white;text-decoration:none;padding:12px 19px;font-size:12px;font-weight:700;letter-spacing:.04em}
 .cta:hover{background:var(--red-dark)}
-.hero-art{min-height:390px;position:relative;background:#f5f5f5;display:flex;align-items:flex-end;justify-content:flex-start;overflow:hidden;background-image:linear-gradient(0deg,rgba(0,0,0,.66),rgba(0,0,0,.02) 68%),url(https://images.pexels.com/photos/7088531/pexels-photo-7088531.jpeg?auto=compress&cs=tinysrgb&w=1600);background-size:cover;background-position:center}
+.hero-art{min-height:390px;position:relative;background:#f5f5f5;display:flex;align-items:flex-end;justify-content:flex-start;overflow:hidden;background-image:linear-gradient(0deg,rgba(0,0,0,.66),rgba(0,0,0,.02) 68%),url("IMG_4482.JPG");background-size:cover;background-position:center}
 .hero-art:before{content:"";position:absolute;inset:0;border:0;background:linear-gradient(135deg,transparent 55%,rgba(226,31,47,.18));pointer-events:none}
 .hero-note{position:relative;z-index:1;background:white;border-left:5px solid var(--red);padding:24px 26px;width:78%;margin:0 0 34px 30px;box-shadow:0 8px 28px #00000022}
 .hero-note small{font:700 10px var(--body);letter-spacing:.14em;color:var(--red)}
@@ -134,7 +134,7 @@ footer strong{color:white;letter-spacing:.08em}footer a{color:white}
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#top"><span class="brand-mark">A</span><span>AMREF<small>HEALTH AFRICA</small></span></a>
+  <a class="brand" href="#top" aria-label="Amref Health Africa home"><img class="brand-logo" src="AHA%20logo.png" alt="Amref Health Africa logo"></a>
   <nav class="nav" id="nav"><a href="#dos">THE DOs & DON'Ts</a><a href="#real-examples">REAL AMREF EXAMPLES</a><a href="#checklist">QUICK CHECK</a><a href="#challenge">PLAY ALONG</a></nav>
   <button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
 </header>
