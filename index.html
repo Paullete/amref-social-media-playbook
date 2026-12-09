@@ -199,6 +199,34 @@ body{background:#f3f3f3}
 #dos .take{border-top-color:#e6aeb4}
 #dos .take b{color:#b51220}
 </style>
+
+<style>
+/* Interactive stacked-card presentation for the DOs & DON'Ts */
+#dos .section-head>p{max-width:420px}
+#dos .filters{margin-bottom:30px}
+#dos .cards{display:block;position:relative;min-height:var(--deck-height,520px);padding:0 0 34px;perspective:1200px;isolation:isolate}
+#dos .card{display:none}
+#dos .card.deck-active{display:block;position:relative;z-index:3;opacity:1;transform:translate3d(0,0,0) rotate(0);transition:transform .42s cubic-bezier(.2,.75,.25,1),opacity .35s ease;box-shadow:0 12px 30px rgba(0,0,0,.13)}
+#dos .card.deck-next,#dos .card.deck-next2{display:block;position:absolute;inset:0 auto auto 0;width:100%;pointer-events:none;transition:transform .42s ease,opacity .35s ease;transform-origin:top center}
+#dos .card.deck-next{z-index:2;opacity:.82;transform:translate3d(0,14px,0) scale(.985)}
+#dos .card.deck-next2{z-index:1;opacity:.55;transform:translate3d(0,27px,0) scale(.97)}
+#dos .card.deck-leaving{transform:translate3d(-8%,0,0) rotate(-2deg);opacity:0}
+#dos .card.deck-entering{animation:deckEnter .42s cubic-bezier(.2,.75,.25,1) both}
+@keyframes deckEnter{from{opacity:.35;transform:translate3d(5%,8px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+#dos .card.deck-active .card-head{background:#e21f2f;color:#fff}
+#dos .deck-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:760px;margin:8px auto 0}
+#dos .deck-button{border:1px solid #b51220;background:#fff;color:#171717;padding:13px 18px;font:700 11px var(--body);letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+#dos .deck-button:hover:not(:disabled){background:#e21f2f;color:#fff;transform:translateY(-1px)}
+#dos .deck-button:disabled{opacity:.35;cursor:not-allowed}
+#dos .deck-status{flex:1;max-width:210px;text-align:center;font:700 11px var(--body);letter-spacing:.08em;color:#171717}
+#dos .deck-progress{height:4px;background:#ead6d8;margin-top:8px;overflow:hidden}
+#dos .deck-progress span{display:block;width:10%;height:100%;background:#e21f2f;transition:width .3s ease}
+#dos .deck-hint{text-align:center;margin:12px 0 0;color:#171717;font-size:11px}
+#dos .filters .filter{color:#171717}
+#dos .filters .filter.active,#dos .filters .filter:hover{color:#fff}
+@media(max-width:600px){#dos .cards{min-height:0;padding-bottom:28px}#dos .card.deck-active{position:relative}#dos .versus{grid-template-columns:1fr}#dos .deck-controls{gap:8px}#dos .deck-button{padding:11px 10px;font-size:9px}#dos .deck-status{font-size:10px;max-width:100px}}
+@media(prefers-reduced-motion:reduce){#dos .card,#dos .deck-button,#dos .deck-progress span{transition:none!important}#dos .card.deck-entering{animation:none}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -229,7 +257,14 @@ body{background:#f3f3f3}
 <article class="card" data-cat="programme"><div class="card-head"><span>08 · DESIGN & READABILITY</span><span>ONE MESSAGE AT A TIME</span></div><h3>Don't squeeze the whole report into one graphic.</h3><div class="versus"><div class="side no"><h4><span>×</span> DON'T</h4><p>Every statistic, paragraph, logo and detail on one tile.</p><small>Tiny text and competing messages make the graphic hard to use.</small></div><div class="side yes"><h4><span>✓</span> DO</h4><p>One clear message per frame.</p><small>Use a carousel to unpack the detail and guide readers through the story.</small></div></div><p class="take"><b>THE TAKEAWAY:</b> Design for the person viewing on a phone.</p></article>
 <article class="card" data-cat="evidence"><div class="card-head"><span>09 · PLATFORM CHOICES</span><span>ADAPT, DON'T DUPLICATE</span></div><h3>Don't copy-paste the same post everywhere.</h3><div class="versus"><div class="side no"><h4><span>×</span> DON'T</h4><p>Same caption, same visual, same treatment on every channel.</p><small>Different platforms have different audiences and behaviours.</small></div><div class="side yes"><h4><span>✓</span> DO</h4><p>Adapt the angle and format.</p><small>LinkedIn: insight. Instagram: visual story. Facebook: community relevance. X: timely point.</small></div></div><p class="take"><b>THE TAKEAWAY:</b> One story can have several platform-native expressions.</p></article>
 <article class="card" data-cat="evidence"><div class="card-head"><span>10 · CALL TO ACTION</span><span>INVITE ENGAGEMENT</span></div><h3>Don't leave the audience at a dead end.</h3><div class="versus"><div class="side no"><h4><span>×</span> DON'T</h4><p>“Thank you for following our work.”</p><small>A generic sign-off with no next step.</small></div><div class="side yes"><h4><span>✓</span> DO</h4><p>Ask a meaningful question or share a useful next step.</p><small>Invite discussion, share a resource or direct people to an action that fits the post.</small></div></div><p class="take"><b>THE TAKEAWAY:</b> Give the audience a reason to respond, explore or act.</p></article>
-</div></section>
+</div>
+<div class="deck-controls" aria-label="DOs and DON'Ts card navigation">
+  <button class="deck-button deck-prev" type="button" id="deckPrev" aria-label="Previous card">← PREVIOUS</button>
+  <div class="deck-status"><span id="deckCount">01 / 10</span><div class="deck-progress" aria-hidden="true"><span id="deckProgress"></span></div></div>
+  <button class="deck-button deck-next" type="button" id="deckNext">NEXT CARD →</button>
+</div>
+<p class="deck-hint">Use the arrows or your keyboard ← → to move between cards.</p>
+</section>
 <section class="real" id="real-examples"><div class="real-inner"><div class="real-title"><div><div class="eyebrow">Real Amref posts · The DO inspiration wall</div><h2>Good examples.<br><span style="color:var(--red)">Real work.</span></h2></div><p>These are the three posts you shared. Open each one and look at the communication choice: the angle, the evidence, the voice and the invitation to engage.</p></div>
 <div class="real-grid">
 <article class="real-card"><div class="number">01</div><div class="eyebrow">ISSUE-LED STORYTELLING</div><h3>Climate change & maternal care</h3><p>Opens with a question about heat and mothers' access to care, then connects climate risks to resilient maternal health services.</p><div class="lesson">DO: Start with an issue people can understand. Connect it to the programme's bigger purpose.</div><div class="linkedin-embed"><iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7535557345112924160?collapsed=1" height="565" width="504" frameborder="0" allowfullscreen="" title="LinkedIn post: Climate change and maternal care" loading="lazy"></iframe></div><a href="https://www.linkedin.com/feed/update/urn:li:activity:7535557346236817408" target="_blank" rel="noopener">VIEW THE LINKEDIN POST ↗</a></article>
@@ -284,8 +319,45 @@ function artSvg(index,good){
 }
 document.querySelectorAll('.card').forEach((card,i)=>card.querySelectorAll('.side').forEach(side=>{const good=side.classList.contains('yes');const visual=document.createElement('div');visual.className='side-visual';visual.innerHTML=artSvg(i,good);side.insertBefore(visual,side.querySelector('h4'));}));
 
-const filterButtons=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.card');
-filterButtons.forEach(btn=>btn.addEventListener('click',()=>{filterButtons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;cards.forEach(card=>card.hidden=f!=='all'&&card.dataset.cat!==f)}));
+const filterButtons=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('#dos .card')];
+const deck=document.querySelector('#dos .cards'),prevButton=document.getElementById('deckPrev'),nextButton=document.getElementById('deckNext');
+const deckCount=document.getElementById('deckCount'),deckProgress=document.getElementById('deckProgress');
+let deckItems=cards.slice(),deckIndex=0,deckTouchStart=null;
+function renderDeck(animate=false){
+  cards.forEach(card=>card.classList.remove('deck-active','deck-next','deck-next2','deck-entering','deck-leaving'));
+  cards.forEach(card=>{card.hidden=!deckItems.includes(card)});
+  const active=deckItems[deckIndex];
+  if(!active){deck.style.setProperty('--deck-height','0px');deckCount.textContent='00 / 00';deckProgress.style.width='0%';prevButton.disabled=true;nextButton.disabled=true;return;}
+  active.classList.add('deck-active');
+  if(animate) active.classList.add('deck-entering');
+  const next=deckItems[deckIndex+1],next2=deckItems[deckIndex+2];
+  if(next) next.classList.add('deck-next');
+  if(next2) next2.classList.add('deck-next2');
+  requestAnimationFrame(()=>{
+    const h=active.getBoundingClientRect().height;
+    deck.style.setProperty('--deck-height',`${Math.ceil(h+34)}px`);
+  });
+  deckCount.textContent=`${String(deckIndex+1).padStart(2,'0')} / ${String(deckItems.length).padStart(2,'0')}`;
+  deckProgress.style.width=`${((deckIndex+1)/deckItems.length)*100}%`;
+  prevButton.disabled=deckIndex===0;nextButton.disabled=deckIndex===deckItems.length-1;
+}
+function moveDeck(direction){if(deckIndex+direction<0||deckIndex+direction>=deckItems.length)return;deckIndex+=direction;renderDeck(true);}
+prevButton.addEventListener('click',()=>moveDeck(-1));nextButton.addEventListener('click',()=>moveDeck(1));
+filterButtons.forEach(btn=>btn.addEventListener('click',()=>{
+  filterButtons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  const f=btn.dataset.filter;deckItems=cards.filter(card=>f==='all'||card.dataset.cat===f);deckIndex=0;renderDeck(true);
+}));
+document.addEventListener('keydown',event=>{
+  const section=document.getElementById('dos'),rect=section.getBoundingClientRect();
+  const visible=rect.top<window.innerHeight*.75&&rect.bottom>window.innerHeight*.25;
+  if(!visible||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
+  if(event.key==='ArrowRight'){event.preventDefault();moveDeck(1)}
+  if(event.key==='ArrowLeft'){event.preventDefault();moveDeck(-1)}
+});
+deck.addEventListener('touchstart',event=>{deckTouchStart=event.changedTouches[0].clientX},{passive:true});
+deck.addEventListener('touchend',event=>{if(deckTouchStart===null)return;const delta=event.changedTouches[0].clientX-deckTouchStart;if(Math.abs(delta)>55)moveDeck(delta<0?1:-1);deckTouchStart=null},{passive:true});
+window.addEventListener('resize',()=>renderDeck(false));
+renderDeck();
 const boxes=[...document.querySelectorAll('#checks input')],fill=document.getElementById('meterFill'),label=document.getElementById('meterText');
 function update(){const n=boxes.filter(b=>b.checked).length;fill.style.width=(n/boxes.length*100)+'%';label.textContent=n===boxes.length?'8 / 8 checked. Ready for a final human review!':`${n} / 8 checked. ${n===0?'Let’s go!':'Keep going!'}`}
 boxes.forEach(b=>b.addEventListener('change',update));
