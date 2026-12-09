@@ -208,11 +208,16 @@ body{background:#f3f3f3}
 #dos .card{display:none}
 #dos .card.deck-active{display:block;position:relative;z-index:3;opacity:1;transform:translate3d(0,0,0) rotate(0);transition:transform .42s cubic-bezier(.2,.75,.25,1),opacity .35s ease;box-shadow:0 12px 30px rgba(0,0,0,.13)}
 #dos .card.deck-next,#dos .card.deck-next2{display:block;position:absolute;inset:0 auto auto 0;width:100%;pointer-events:none;transition:transform .42s ease,opacity .35s ease;transform-origin:top center}
-#dos .card.deck-next{z-index:2;opacity:.82;transform:translate3d(0,14px,0) scale(.985)}
-#dos .card.deck-next2{z-index:1;opacity:.55;transform:translate3d(0,27px,0) scale(.97)}
+#dos .card.deck-next{z-index:2;opacity:.9;transform:translate3d(0,15px,0) rotate(-1.1deg) scale(.985)}
+#dos .card.deck-next2{z-index:1;opacity:.7;transform:translate3d(0,29px,0) rotate(1.3deg) scale(.97)}
 #dos .card.deck-leaving{transform:translate3d(-8%,0,0) rotate(-2deg);opacity:0}
-#dos .card.deck-entering{animation:deckEnter .42s cubic-bezier(.2,.75,.25,1) both}
-@keyframes deckEnter{from{opacity:.35;transform:translate3d(5%,8px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+#dos .card.deck-entering.deck-from-right{animation:deckEnterRight .68s cubic-bezier(.2,.9,.25,1.18) both}
+#dos .card.deck-entering.deck-from-left{animation:deckEnterLeft .68s cubic-bezier(.2,.9,.25,1.18) both}
+@keyframes deckEnterRight{0%{opacity:0;transform:translate3d(12%,24px,0) rotate(5deg) scale(.94)}65%{opacity:1;transform:translate3d(-1.5%,0,0) rotate(-1.2deg) scale(1.012)}82%{transform:translate3d(.5%,0,0) rotate(.35deg) scale(.998)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
+@keyframes deckEnterLeft{0%{opacity:0;transform:translate3d(-12%,24px,0) rotate(-5deg) scale(.94)}65%{opacity:1;transform:translate3d(1.5%,0,0) rotate(1.2deg) scale(1.012)}82%{transform:translate3d(-.5%,0,0) rotate(-.35deg) scale(.998)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
+#dos .card.deck-active:after{content:'✳';position:absolute;right:17px;top:48px;color:#e21f2f;font-size:25px;line-height:1;pointer-events:none;opacity:0;transform:scale(.35) rotate(-35deg)}
+#dos .card.deck-active.deck-entering:after{animation:deckSpark .72s .12s ease-out both}
+@keyframes deckSpark{0%{opacity:0;transform:scale(.25) rotate(-35deg)}45%{opacity:1;transform:scale(1.2) rotate(18deg)}75%{opacity:.8;transform:scale(.92) rotate(0)}100%{opacity:0;transform:scale(.8) rotate(25deg)}}
 #dos .card.deck-active .card-head{background:#e21f2f;color:#fff}
 #dos .deck-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:760px;margin:8px auto 0}
 #dos .deck-button{border:1px solid #b51220;background:#fff;color:#171717;padding:13px 18px;font:700 11px var(--body);letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s,transform .2s}
@@ -225,7 +230,7 @@ body{background:#f3f3f3}
 #dos .filters .filter{color:#171717}
 #dos .filters .filter.active,#dos .filters .filter:hover{color:#fff}
 @media(max-width:600px){#dos .cards{min-height:0;padding-bottom:28px}#dos .card.deck-active{position:relative}#dos .versus{grid-template-columns:1fr}#dos .deck-controls{gap:8px}#dos .deck-button{padding:11px 10px;font-size:9px}#dos .deck-status{font-size:10px;max-width:100px}}
-@media(prefers-reduced-motion:reduce){#dos .card,#dos .deck-button,#dos .deck-progress span{transition:none!important}#dos .card.deck-entering{animation:none}}
+@media(prefers-reduced-motion:reduce){#dos .card,#dos .deck-button,#dos .deck-progress span{transition:none!important}#dos .card.deck-entering,#dos .card.deck-active:after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -323,13 +328,13 @@ const filterButtons=[...document.querySelectorAll('.filter')],cards=[...document
 const deck=document.querySelector('#dos .cards'),prevButton=document.getElementById('deckPrev'),nextButton=document.getElementById('deckNext');
 const deckCount=document.getElementById('deckCount'),deckProgress=document.getElementById('deckProgress');
 let deckItems=cards.slice(),deckIndex=0,deckTouchStart=null;
-function renderDeck(animate=false){
-  cards.forEach(card=>card.classList.remove('deck-active','deck-next','deck-next2','deck-entering','deck-leaving'));
+function renderDeck(animate=false,direction=1){
+  cards.forEach(card=>card.classList.remove('deck-active','deck-next','deck-next2','deck-entering','deck-leaving','deck-from-right','deck-from-left'));
   cards.forEach(card=>{card.hidden=!deckItems.includes(card)});
   const active=deckItems[deckIndex];
   if(!active){deck.style.setProperty('--deck-height','0px');deckCount.textContent='00 / 00';deckProgress.style.width='0%';prevButton.disabled=true;nextButton.disabled=true;return;}
   active.classList.add('deck-active');
-  if(animate) active.classList.add('deck-entering');
+  if(animate){active.classList.add('deck-entering',direction>=0?'deck-from-right':'deck-from-left');}
   const next=deckItems[deckIndex+1],next2=deckItems[deckIndex+2];
   if(next) next.classList.add('deck-next');
   if(next2) next2.classList.add('deck-next2');
@@ -341,11 +346,11 @@ function renderDeck(animate=false){
   deckProgress.style.width=`${((deckIndex+1)/deckItems.length)*100}%`;
   prevButton.disabled=deckIndex===0;nextButton.disabled=deckIndex===deckItems.length-1;
 }
-function moveDeck(direction){if(deckIndex+direction<0||deckIndex+direction>=deckItems.length)return;deckIndex+=direction;renderDeck(true);}
+function moveDeck(direction){if(deckIndex+direction<0||deckIndex+direction>=deckItems.length)return;deckIndex+=direction;renderDeck(true,direction);}
 prevButton.addEventListener('click',()=>moveDeck(-1));nextButton.addEventListener('click',()=>moveDeck(1));
 filterButtons.forEach(btn=>btn.addEventListener('click',()=>{
   filterButtons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-  const f=btn.dataset.filter;deckItems=cards.filter(card=>f==='all'||card.dataset.cat===f);deckIndex=0;renderDeck(true);
+  const f=btn.dataset.filter;deckItems=cards.filter(card=>f==='all'||card.dataset.cat===f);deckIndex=0;renderDeck(true,1);
 }));
 document.addEventListener('keydown',event=>{
   const section=document.getElementById('dos'),rect=section.getBoundingClientRect();
